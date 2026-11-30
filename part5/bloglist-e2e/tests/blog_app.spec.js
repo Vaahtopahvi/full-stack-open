@@ -12,7 +12,6 @@ test.describe('Blog App', () => {
 
   test.describe('Login', () => {
     test('succeeds with correct credentials', async ({ page }) => {
-      // await page.getByRole('button', { name: 'login' }).click();
       await page.getByLabel('username').fill('mluukkai');
       await page.getByLabel('password').fill('salainen');
       await page.getByRole('button', { name: 'login' }).click();
