@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Blog App', () => {
   test.beforeEach(async ({ page, request }) => {
-    // await request.post('http://localhost:3003/api/users');
     await page.goto('http://localhost:5173');
   });
 
