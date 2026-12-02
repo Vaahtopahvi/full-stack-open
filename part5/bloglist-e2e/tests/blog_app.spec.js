@@ -24,4 +24,17 @@ test.describe('Blog App', () => {
       await expect(page.getByText('wrong username or password')).toBeVisible();
     });
   });
+
+  test.describe('when logged in', () => {
+    test.beforeEach(async ({ page }) => {
+      // await page.getByRole('button', { name: 'login' }).click();
+      await page.getByLabel('username').fill('mluukkai');
+      await page.getByLabel('password').fill('salainen');
+      await page.getByRole('button', { name: 'login' }).click();
+    });
+    test('a new blog can be created', async ({ page }) => {
+      await page.getByRole('button', { name: 'new blog' }).click();
+      await page.getByLabel('title').fill('riku');
+    });
+  });
 });
