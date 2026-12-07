@@ -45,7 +45,9 @@ test.describe('Blog App', () => {
       await page.getByLabel('author').fill('rubik');
       await page.getByLabel('url').fill('test.site');
       await page.getByRole('button', { name: 'create' }).click();
-      await expect(page.getByText('rubikin muistelmat')).toBeVisible();
+      await expect(
+        page.getByText('rubikin muistelmat rubikview'),
+      ).toBeVisible();
     });
   });
 });
