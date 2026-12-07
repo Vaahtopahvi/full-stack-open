@@ -2,6 +2,14 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Blog App', () => {
   test.beforeEach(async ({ page, request }) => {
+    await request.post('http://localhost:3003/api/testing/reset');
+    await request.post('http://localhost:3003/api/users', {
+      data: {
+        name: 'Matti Luukkainen',
+        username: 'mluukkai',
+        password: 'salainen',
+      },
+    });
     await page.goto('http://localhost:5173');
   });
 
@@ -33,8 +41,11 @@ test.describe('Blog App', () => {
     });
     test('a new blog can be created', async ({ page }) => {
       await page.getByRole('button', { name: 'new blog' }).click();
-      await page.getByLabel('title').fill('riku');
-      await page.getByLabel('author').fill('rudik');
+      await page.getByLabel('title').fill('rubikin muistelmat');
+      await page.getByLabel('author').fill('rubik');
+      await page.getByLabel('url').fill('test.site');
+      await page.getByRole('button', { name: 'create' }).click();
+      await expect(page.getByText('rubikin muistelmat')).toBeVisible();
     });
   });
 });
