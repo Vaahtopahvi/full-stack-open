@@ -7,6 +7,7 @@ import usersRouter from './controllers/users.js'
 import loginRouter from './controllers/login.js'
 // import jwt from 'jsonwebtoken'
 import middleware from './utils/middleware.js'
+import testingRouter from './controllers/testing.js'
 
 const app = express()
 //middleware
@@ -16,6 +17,10 @@ app.use(express.json())
 app.use(middleware.tokenExtractor)
 app.use('/api/users/', usersRouter)
 app.use('/api/login', loginRouter)
+
+if (process.env.NODE_ENV === 'test') {
+  app.use('/api/testing', testingRouter)
+}
 
 // get all blogs
 app.get('/api/blogs', async (request, response) => {
